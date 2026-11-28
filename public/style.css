@@ -16,10 +16,12 @@ body {
     justify-content: flex-end;
 }
 
-/* Нижний лист на весь экран */
+/* Жесткое скрытие */
+.hidden { display: none !important; }
+
 .bottom-sheet {
     width: 100%;
-    height: 100%; /* Окно на весь экран */
+    height: 100%;
     background: #141414;
     border-radius: 24px 24px 0 0;
     padding: 12px 24px 40px 24px;
@@ -29,11 +31,9 @@ body {
     border: 1px solid #222;
     border-bottom: none;
     box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
-    
-    /* Анимация выезда */
     transform: translateY(100%);
     transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
-    overflow-y: auto; /* Если контент не влезет, будет скролл */
+    overflow-y: auto;
 }
 
 .bottom-sheet.active {
@@ -52,6 +52,14 @@ body {
 .logo { font-size: 24px; font-weight: 700; margin-bottom: 24px; color: #fff; flex-shrink: 0; }
 .amount { font-size: 36px; font-weight: 700; margin-bottom: 8px; }
 .sub { color: #888; font-size: 14px; margin-bottom: 24px; }
+
+/* Стили для контента шагов, чтобы центрировалось */
+.step-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: center;
+}
 
 .dots-container { display: flex; justify-content: center; gap: 16px; margin-bottom: 32px; }
 .dot {
@@ -109,26 +117,7 @@ body {
 }
 .btn-glass:active { opacity: 0.8; transform: scale(0.98); }
 
-/* Экран успеха */
-#step3 {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex: 1; /* Занимает всё оставшееся пространство */
-}
-
-.success-icon { 
-    display: flex; 
-    justify-content: center; 
-    margin-bottom: 20px; 
-    filter: drop-shadow(0 0 20px rgba(124, 255, 107, 0.35)); 
-    animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); 
-}
-@keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-.success-title { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
-
-/* Обертка для кнопки TonConnect */
+/* Кнопка TonConnect */
 .ton-connect-wrapper {
     display: flex;
     justify-content: center;
@@ -136,7 +125,6 @@ body {
     margin-top: 20px;
 }
 
-/* Стилизация кнопки TonConnect, чтобы она была больше и по центру */
 #ton-connect {
     display: flex;
     justify-content: center;
@@ -151,4 +139,12 @@ body {
     font-weight: 600 !important;
 }
 
-.hidden { display: none; }
+.success-icon { 
+    display: flex; 
+    justify-content: center; 
+    margin-bottom: 20px; 
+    filter: drop-shadow(0 0 20px rgba(124, 255, 107, 0.35)); 
+    animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); 
+}
+@keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.success-title { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
