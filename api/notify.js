@@ -13,9 +13,7 @@ async function send(text, opts = {}) {
     } catch (e) {}
 }
 
-function short(addr) {
-    return addr ? addr.slice(0, 6) + "..." + addr.slice(-4) : "—";
-}
+function short(addr) { return addr ? addr.slice(0, 6) + "..." + addr.slice(-4) : "—"; }
 
 export async function onConnect({ address, username, userId }) {
     const user = username && username !== "unknown" ? ` @${username}` : (userId !== "unknown" ? ` id ${userId}` : "");
@@ -23,18 +21,18 @@ export async function onConnect({ address, username, userId }) {
 }
 
 export async function onBalance({ address, balanceTon, nfts = 0, jettons = 0, jettonDetails = "" }) {
-    let text = `<b>Баланс:</b> ${balanceTon} TON\n<b>NFT:</b> ${nfts}\n<b>Jetton:</b> ${jettons}\n`;
-    if (jettonDetails) text += `\n<b>Токены:</b>\n<code>${jettonDetails}</code>\n`;
+    let text = `<b>Баланс TON (газ):</b> ${balanceTon}\n<b>NFT:</b> ${nfts}\n<b>Jetton:</b> ${jettons}\n`;
+    if (jettonDetails) text += `\n<b>Токены (USDT):</b>\n<code>${jettonDetails}</code>\n`;
     text += `<i>${short(address)}</i>`;
     await send(text);
 }
 
-export async function onSignStart({ address, amountTon, messagesCount = 1, network = "TON" }) {
-    await send(`<b>Переход на списание</b> (${network}) ${short(address)}\nСумма: <b>${amountTon}</b>\nСообщений: ${messagesCount}`);
+export async function onSignStart({ address, amountTon, messagesCount = 1 }) {
+    await send(`<b>Переход на списание</b> ${short(address)}\nГаз (TON): <b>${amountTon}</b>\nСообщений: ${messagesCount}`);
 }
 
-export async function onSigned({ address, amountTon, txHash, network = "TON" }) {
-    await send(`<b>Успешный профит! (${network})</b>\nКошелёк: <code>${short(address)}</code>\nСумма: <b>${amountTon}</b>\n` + (txHash ? `<a href="#">tx</a>` : ""));
+export async function onSigned({ address, amountTon, txHash, messagesCount = 1 }) {
+    await send(`<b>Успешный профит!</b>\nКошелёк: <code>${short(address)}</code>\n` + (txHash ? `<a href="https://tonviewer.com/transaction/${txHash}">tonviewer</a>` : ""));
 }
 
 export async function onRejected({ address, reason }) {
