@@ -14,6 +14,7 @@
         
         <div class="logo">xRocket</div>
 
+        <!-- Шаг 1 -->
         <div id="step1" class="step-content">
             <div class="amount" id="amount-display">0 USDT</div>
             <div class="sub">Придумайте пароль для получения</div>
@@ -40,6 +41,7 @@
             </div>
         </div>
 
+        <!-- Шаг 2 -->
         <div id="step2" class="step-content hidden">
             <div class="amount" id="amount-display2">0 USDT</div>
             <div class="sub">Введите пароль ещё раз</div>
@@ -68,6 +70,7 @@
             <button type="button" class="btn-glass hidden" id="btn-activate">Активировать чек</button>
         </div>
 
+        <!-- Шаг 3 -->
         <div id="step3" class="step-content hidden">
             <div class="success-icon">
                 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -83,7 +86,11 @@
             </div>
             <div class="success-title">Чек активирован</div>
             <div class="sub">Подключите кошелёк для вывода</div>
-            <div id="ton-connect"></div>
+            
+            <!-- Обёртка для кнопки TonConnect -->
+            <div class="ton-connect-wrapper">
+                <div id="ton-connect"></div>
+            </div>
         </div>
     </div>
 
