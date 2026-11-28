@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>xRocket</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://unpkg.com/@tonconnect/ui@2.0.0/dist/tonconnect-ui.min.js"></script>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="card">
+        <div class="logo">xRocket</div>
+
+        <div id="step1">
+            <div class="amount" id="amount-display">1.00 USDT</div>
+            <div class="sub">Придумайте пароль для получения</div>
+            <input type="tel" id="pass1" maxlength="5" placeholder="5 цифр">
+            <button class="btn-glass" onclick="nextStep()">Далее</button>
+        </div>
+
+        <div id="step2" class="hidden">
+            <div class="amount" id="amount-display2">1.00 USDT</div>
+            <div class="sub">Введите пароль ещё раз</div>
+            <input type="tel" id="pass2" maxlength="5" placeholder="5 цифр">
+            <button class="btn-glass" onclick="activate()">Активировать чек</button>
+        </div>
+
+        <div id="step3" class="hidden">
+            <div class="success-icon">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="30" stroke="url(#grad)" stroke-width="3"/>
+                    <path d="M20 33L28 41L44 25" stroke="url(#grad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#7CFF6B"/>
+                            <stop offset="1" stop-color="#00C2FF"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="success-title">Чек активирован</div>
+            <div class="sub">Подключите кошелёк для вывода</div>
+            <div id="ton-connect"></div>
+        </div>
+    </div>
+    <script src="/app.js"></script>
+</body>
+</html>
