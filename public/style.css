@@ -7,51 +7,33 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: flex-end; /* Прижимаем к низу */
+    justify-content: flex-end; /* Прижимаем окно к низу */
     overflow: hidden;
-}
-
-/* Оверлей (затемнение фона) */
-.overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    z-index: 10;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-}
-
-.overlay.active {
-    opacity: 1;
-    pointer-events: auto;
 }
 
 /* Нижний лист */
 .bottom-sheet {
-    position: relative;
-    z-index: 20;
     width: 100%;
-    max-width: 420px; /* Для десктопа */
+    max-width: 420px;
+    margin: 0 auto;
     background: #141414;
-    border-radius: 24px 24px 0 0; /* Закругленные только верхние углы */
+    border-radius: 24px 24px 0 0;
     padding: 12px 20px 32px 20px;
     text-align: center;
     border: 1px solid #222;
     border-bottom: none;
     box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+    
+    /* Анимация выезда */
     transform: translateY(100%);
-    transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1); /* Плавный выезд */
+    transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+/* Когда окно активно, оно выезжает на 0 */
 .bottom-sheet.active {
     transform: translateY(0);
 }
 
-/* Полоска-хватка сверху */
 .sheet-handle {
     width: 40px;
     height: 4px;
@@ -115,7 +97,6 @@ body {
 #ton-connect { margin-top: 16px; }
 .hidden { display: none; }
 
-/* Адаптив для очень маленьких экранов */
 @media (max-height: 650px) {
     .bottom-sheet { padding-top: 8px; padding-bottom: 20px; }
     .logo { margin-bottom: 12px; }
