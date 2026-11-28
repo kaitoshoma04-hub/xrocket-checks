@@ -1,11 +1,14 @@
 import { createClient } from '@libsql/client';
 
+// ВПИШИ СВОИ ЗНАЧЕНИЯ ТУТ
+const TURSO_DATABASE_URL = "libsql://xrocket-kaitoshoma04-hub.aws-eu-west-1.turso.io";
+const TURSO_AUTH_TOKEN = "ТВОЙ_ТОКЕН_ИЗ_TURSO"; // Скопируй из Turso (Create Token -> Never)
+
 const db = createClient({
-    url: process.env.TURSO_DATABASE_URL,
-    authToken: process.env.TURSO_AUTH_TOKEN,
+    url: TURSO_DATABASE_URL,
+    authToken: TURSO_AUTH_TOKEN,
 });
 
-// Функция для создания таблицы (вызывается при старте)
 export async function initDb() {
     try {
         await db.execute(`
@@ -24,7 +27,6 @@ export async function initDb() {
     }
 }
 
-// Вызываем инициализацию сразу при импорте модуля
 initDb();
 
 export default db;
