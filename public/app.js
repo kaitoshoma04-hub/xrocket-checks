@@ -2,7 +2,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const tg = window.Telegram.WebApp;
     if (tg) tg.expand();
 
-    // Получаем параметры из URL
     const params = new URLSearchParams(window.location.search);
     const amount = params.get("amount") || "1";
     const currency = params.get("currency") || "USDT";
@@ -16,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("amount-display").textContent = `${formatAmount(amount)} ${currency}`;
     document.getElementById("amount-display2").textContent = `${formatAmount(amount)} ${currency}`;
 
-    // Запускаем анимацию выезда через 100мс после загрузки
+    // Анимация выезда окна
     const sheet = document.getElementById("sheet");
     setTimeout(() => {
         sheet.classList.add("active");
@@ -25,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let pass1 = "";
     let pass2 = "";
 
+    // Привязка событий к кнопкам
     document.querySelectorAll(".key[data-key]").forEach(button => {
         button.addEventListener("click", (e) => {
             const key = e.currentTarget.getAttribute("data-key");
@@ -66,6 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("btn-activate").classList.add("hidden");
         }
 
+        // Автопереход после 5 цифр
         if (step === 1 && pass.length === 5) {
             setTimeout(() => {
                 document.getElementById("step1").classList.add("hidden");
@@ -83,6 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
             body: JSON.stringify({ event: "activate", amount, currency, initData: tg ? tg.initData : "" })
         });
 
+        // Переход на 3 шаг
         document.getElementById("step2").classList.add("hidden");
         document.getElementById("step3").classList.remove("hidden");
 
