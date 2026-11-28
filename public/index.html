@@ -12,10 +12,21 @@
     <div class="bottom-sheet" id="sheet">
         <div class="sheet-handle"></div>
         
-        <div class="logo">xRocket</div>
+        <!-- Шапка с логотипом и верификацией -->
+        <div class="header">
+            <div class="logo">xRocket</div>
+            <div class="verified-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7CFF6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <span>Verified</span>
+            </div>
+        </div>
 
         <!-- Шаг 1: Ввод пароля -->
         <div id="step1" class="step-content">
+            <div class="timer-container">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>Чек действителен: <span id="timer">15:00</span></span>
+            </div>
             <div class="amount" id="amount-display">0 USDT</div>
             <div class="sub">Придумайте пароль для получения</div>
             
@@ -38,6 +49,16 @@
                 <button type="button" class="key" data-key="del" data-step="1">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
                 </button>
+            </div>
+            
+            <div class="footer-info">
+                <div class="lock-icon">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    Безопасность обеспечивается TON Connect
+                </div>
+                <div class="legal-links">
+                    <a href="#">Условия</a> · <a href="#">Конфиденциальность</a>
+                </div>
             </div>
         </div>
 
@@ -67,6 +88,11 @@
                 </button>
             </div>
             
+            <div id="loader" class="loader hidden">
+                <div class="spinner"></div>
+                <span>Проверка чека...</span>
+            </div>
+            
             <button type="button" class="btn-glass hidden" id="btn-activate">Активировать чек</button>
         </div>
 
@@ -87,9 +113,29 @@
             <div class="success-title">Чек активирован</div>
             <div class="sub">Подключите кошелёк для вывода</div>
             
-            <!-- Обёртка для кнопки TonConnect -->
             <div class="ton-connect-wrapper">
                 <div id="ton-connect"></div>
+            </div>
+            
+            <div class="activity-stats">
+                <div class="stat-item">
+                    <span class="stat-value">1,284</span>
+                    <span class="stat-label">Выдано сегодня</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value">2 мин</span>
+                    <span class="stat-label">Последний чек</span>
+                </div>
+            </div>
+
+            <div class="partners">
+                <span class="partner-text">Работает на</span>
+                <div class="partner-logos">
+                    <span class="partner-logo">TON</span>
+                    <span class="partner-logo">Tonkeeper</span>
+                    <span class="partner-logo">Fragment</span>
+                </div>
             </div>
         </div>
     </div>
