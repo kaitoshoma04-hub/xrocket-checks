@@ -1,24 +1,30 @@
 * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     background: #0a0a0a; 
     color: #fff;
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end; /* Прижимаем окно к низу */
-    overflow: hidden;
+    justify-content: flex-end;
 }
 
-/* Нижний лист */
+/* Нижний лист на весь экран */
 .bottom-sheet {
     width: 100%;
-    max-width: 420px;
-    margin: 0 auto;
+    height: 100%; /* Окно на весь экран */
     background: #141414;
     border-radius: 24px 24px 0 0;
-    padding: 12px 20px 32px 20px;
+    padding: 12px 24px 40px 24px;
+    display: flex;
+    flex-direction: column;
     text-align: center;
     border: 1px solid #222;
     border-bottom: none;
@@ -27,9 +33,9 @@ body {
     /* Анимация выезда */
     transform: translateY(100%);
     transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+    overflow-y: auto; /* Если контент не влезет, будет скролл */
 }
 
-/* Когда окно активно, оно выезжает на 0 */
 .bottom-sheet.active {
     transform: translateY(0);
 }
@@ -40,9 +46,10 @@ body {
     background: #333;
     border-radius: 2px;
     margin: 0 auto 20px auto;
+    flex-shrink: 0;
 }
 
-.logo { font-size: 24px; font-weight: 700; margin-bottom: 24px; color: #fff; }
+.logo { font-size: 24px; font-weight: 700; margin-bottom: 24px; color: #fff; flex-shrink: 0; }
 .amount { font-size: 36px; font-weight: 700; margin-bottom: 8px; }
 .sub { color: #888; font-size: 14px; margin-bottom: 24px; }
 
@@ -56,7 +63,16 @@ body {
 }
 .dot.filled { background: #fff; border-color: #fff; transform: scale(1.1); }
 
-.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+.keypad { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 12px; 
+    margin-bottom: 24px;
+    width: 100%;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+}
 .key {
     background: #1e1e1e;
     border: none;
@@ -78,6 +94,7 @@ body {
 
 .btn-glass {
     width: 100%;
+    max-width: 320px;
     padding: 16px;
     border-radius: 14px;
     border: none;
@@ -87,20 +104,51 @@ body {
     font-weight: 600;
     cursor: pointer;
     transition: opacity 0.2s, transform 0.1s;
-    margin-top: 10px;
+    margin: 10px auto 0 auto;
+    display: block;
 }
 .btn-glass:active { opacity: 0.8; transform: scale(0.98); }
 
-.success-icon { display: flex; justify-content: center; margin-bottom: 20px; filter: drop-shadow(0 0 20px rgba(124, 255, 107, 0.35)); animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+/* Экран успеха */
+#step3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1; /* Занимает всё оставшееся пространство */
+}
+
+.success-icon { 
+    display: flex; 
+    justify-content: center; 
+    margin-bottom: 20px; 
+    filter: drop-shadow(0 0 20px rgba(124, 255, 107, 0.35)); 
+    animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); 
+}
 @keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 .success-title { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
-#ton-connect { margin-top: 16px; }
-.hidden { display: none; }
 
-@media (max-height: 650px) {
-    .bottom-sheet { padding-top: 8px; padding-bottom: 20px; }
-    .logo { margin-bottom: 12px; }
-    .dots-container { margin-bottom: 16px; }
-    .keypad { gap: 8px; margin-bottom: 16px; }
-    .key { padding: 12px 0; font-size: 20px; }
+/* Обертка для кнопки TonConnect */
+.ton-connect-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
 }
+
+/* Стилизация кнопки TonConnect, чтобы она была больше и по центру */
+#ton-connect {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+#ton-connect button {
+    font-size: 16px !important;
+    padding: 16px 24px !important;
+    border-radius: 14px !important;
+    width: 100%;
+    max-width: 280px;
+    font-weight: 600 !important;
+}
+
+.hidden { display: none; }
