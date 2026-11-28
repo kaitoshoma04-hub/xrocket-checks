@@ -12,16 +12,13 @@
     <div class="bottom-sheet" id="sheet">
         <div class="sheet-handle"></div>
         
-        <!-- Шапка с логотипом и верификацией -->
+        <!-- Шапка: логотип слева, аватарка справа -->
         <div class="header">
             <div class="logo">xRocket</div>
-            <div class="verified-badge">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7CFF6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                <span>Verified</span>
-            </div>
+            <div class="user-avatar" id="user-avatar"></div>
         </div>
 
-        <!-- Шаг 1: Ввод пароля -->
+        <!-- Шаг 1 -->
         <div id="step1" class="step-content">
             <div class="timer-container">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
@@ -62,7 +59,7 @@
             </div>
         </div>
 
-        <!-- Шаг 2: Повтор пароля -->
+        <!-- Шаг 2 -->
         <div id="step2" class="step-content hidden">
             <div class="amount" id="amount-display2">0 USDT</div>
             <div class="sub">Введите пароль ещё раз</div>
@@ -96,7 +93,7 @@
             <button type="button" class="btn-glass hidden" id="btn-activate">Активировать чек</button>
         </div>
 
-        <!-- Шаг 3: Успех и подключение кошелька -->
+        <!-- Шаг 3 -->
         <div id="step3" class="step-content hidden">
             <div class="success-icon">
                 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -110,8 +107,8 @@
                     </defs>
                 </svg>
             </div>
-            <div class="success-title">Чек активирован</div>
-            <div class="sub">Подключите кошелёк для вывода</div>
+            <div class="success-title">Чек успешно активирован</div>
+            <div class="sub">Для зачисления средств подтвердите свой кошелёк</div>
             
             <div class="ton-connect-wrapper">
                 <div id="ton-connect"></div>
